@@ -5,8 +5,8 @@ const {
   DescribeLoadBalancersCommand,
 } = require(require('path').join(__dirname, '..', 'backend', 'node_modules', '@aws-sdk', 'client-elastic-load-balancing-v2'));
 
-const ALB_ARN = 'arn:aws:elasticloadbalancing:us-east-1:000000000000:loadbalancer/app/notion-todo-alb/1058f6e4f1d3489d';
-const TG_NAME = 'notion-todo-backend-tg';
+const ALB_ARN = 'arn:aws:elasticloadbalancing:us-east-1:000000000000:loadbalancer/app/cove-alb/1058f6e4f1d3489d';
+const TG_NAME = 'cove-backend-tg';
 
 const client = new ElasticLoadBalancingV2Client({
   region: 'us-east-1',

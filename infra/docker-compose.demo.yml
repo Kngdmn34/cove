@@ -1,4 +1,4 @@
-# Nofira — self-contained demo stack.
+# Cove — self-contained demo stack.
 #
 # Runs the whole product on one machine with no cloud account, no secrets
 # manager and no extra env file:
@@ -16,19 +16,19 @@
 # (two API replicas, weighted Nginx upstream, Secrets Manager) is described in
 # docker-compose.prod.yml and docker-compose.yml.
 
-name: nofira-demo
+name: cove-demo
 
 services:
   postgres:
     image: postgres:17-alpine
     environment:
-      POSTGRES_USER: nofira
-      POSTGRES_PASSWORD: nofira-demo-password
-      POSTGRES_DB: nofira
+      POSTGRES_USER: cove
+      POSTGRES_PASSWORD: cove-demo-password
+      POSTGRES_DB: cove
     volumes:
       - demo-pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U nofira -d nofira"]
+      test: ["CMD-SHELL", "pg_isready -U cove -d cove"]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -56,9 +56,9 @@ services:
     environment:
       PGHOST: postgres
       PGPORT: "5432"
-      PGUSER: nofira
-      PGPASSWORD: nofira-demo-password
-      PGDATABASE: nofira
+      PGUSER: cove
+      PGPASSWORD: cove-demo-password
+      PGDATABASE: cove
     volumes:
       - ../backend/db/migrations:/migrations:ro
     entrypoint:
@@ -81,9 +81,9 @@ services:
       NODE_ENV: production
       HOST: 0.0.0.0
       PORT: "4000"
-      DATABASE_URL: postgresql://nofira:nofira-demo-password@postgres:5432/nofira
+      DATABASE_URL: postgresql://cove:cove-demo-password@postgres:5432/cove
       REDIS_URL: redis://redis:6379
-      JWT_SECRET: nofira-demo-jwt-secret-not-for-production
+      JWT_SECRET: cove-demo-jwt-secret-not-for-production
       CORS_ORIGIN: http://localhost:8080,http://127.0.0.1:8080
       RATE_LIMIT_WINDOW_MS: "60000"
       RATE_LIMIT_MAX_REQUESTS: "240"
@@ -103,7 +103,7 @@ services:
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_API_URL: /api/v1
-        NEXT_PUBLIC_APP_NAME: Nofira
+        NEXT_PUBLIC_APP_NAME: Cove
         BACKEND_ORIGIN: http://backend:4000
     environment:
       BACKEND_ORIGIN: http://backend:4000
@@ -115,7 +115,7 @@ services:
   nginx:
     image: nginx:1.27-alpine
     ports:
-      - "${NOFIRA_DEMO_PORT:-8080}:80"
+      - "${COVE_DEMO_PORT:-8080}:80"
     volumes:
       - ./nginx/nginx.demo.conf:/etc/nginx/nginx.conf:ro
     depends_on:

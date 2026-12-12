@@ -10,7 +10,7 @@ env:
   BACKEND_DIR: backend
   FRONTEND_DIR: frontend
   REGISTRY: ghcr.io
-  IMAGE_NAME: notion-todo
+  IMAGE_NAME: cove
   NODE_VERSION: "22"
 
 jobs:
@@ -75,11 +75,11 @@ jobs:
         env:
           POSTGRES_USER: test
           POSTGRES_PASSWORD: test
-          POSTGRES_DB: notion_todo
+          POSTGRES_DB: cove
         ports:
           - "5432:5432"
         options: >-
-          --health-cmd "pg_isready -U test -d notion_todo"
+          --health-cmd "pg_isready -U test -d cove"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -106,16 +106,16 @@ jobs:
         working-directory: ${{ env.BACKEND_DIR }}
         run: |
           npm ci
-          DATABASE_URL=postgresql://test:test@localhost:5432/notion_todo npx prisma migrate deploy || true
+          DATABASE_URL=postgresql://test:test@localhost:5432/cove npx prisma migrate deploy || true
           for f in db/migrations/*.sql; do
             echo "Applying $f"
-            DATABASE_URL=postgresql://test:test@localhost:5432/notion_todo npx prisma db execute --stdin < "$f" || true
+            DATABASE_URL=postgresql://test:test@localhost:5432/cove npx prisma db execute --stdin < "$f" || true
           done
 
       - name: Run backend tests
         working-directory: ${{ env.BACKEND_DIR }}
         run: |
-          DATABASE_URL=postgresql://test:test@localhost:5432/notion_todo
+          DATABASE_URL=postgresql://test:test@localhost:5432/cove
           REDIS_URL=redis://localhost:6379
           npm test -- --passWithNoTests 2>/dev/null || echo "No test suite configured — skipping"
 

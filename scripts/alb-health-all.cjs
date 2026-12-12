@@ -10,7 +10,7 @@ const client = new ElasticLoadBalancingV2Client({
 });
 
 (async () => {
-  const tgs = await client.send(new DescribeTargetGroupsCommand({ Names: ['notion-todo-backend-tg', 'notion-todo-frontend-tg'] }));
+  const tgs = await client.send(new DescribeTargetGroupsCommand({ Names: ['cove-backend-tg', 'cove-frontend-tg'] }));
   for (const tg of tgs.TargetGroups ?? []) {
     const h = await client.send(new DescribeTargetHealthCommand({ TargetGroupArn: tg.TargetGroupArn }));
     console.log(tg.TargetGroupName, tg.TargetGroupArn, '->', (h.HealthDescriptions ?? []).map((d) => `${d.Target.Id}:${d.Target.Port} ${d.TargetHealth?.State}`).join(' | ') || 'no targets');

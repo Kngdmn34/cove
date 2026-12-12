@@ -1,6 +1,7 @@
 "use client";
 
 import type { SyncStatus, TaskItem } from "@/types/todo";
+import { readStorage } from "@/lib/storage";
 
 export interface SyncQueueItem {
   id: string;
@@ -10,7 +11,7 @@ export interface SyncQueueItem {
   retryCount: number;
 }
 
-const STORAGE_KEY = "nofira_sync_queue_v1";
+const STORAGE_KEY = "cove_sync_queue_v1";
 const MAX_RETRIES = 5;
 
 export class SyncEngine {
@@ -35,7 +36,7 @@ export class SyncEngine {
   private loadQueue(): void {
     if (typeof window === "undefined") return;
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = readStorage(STORAGE_KEY);
       if (raw) this.queue = JSON.parse(raw);
     } catch {
       this.queue = [];

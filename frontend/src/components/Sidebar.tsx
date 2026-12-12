@@ -24,7 +24,7 @@ import {
   X,
 } from "lucide-react";
 import { ENV } from "@/lib/env";
-import NofiraMark from "@/components/NofiraMark";
+import CoveMark from "@/components/CoveMark";
 import type { SessionState, SmartFilter, ViewMode, WorkspacePage } from "@/types/todo";
 
 interface SidebarProps {
@@ -128,7 +128,7 @@ export function Sidebar({
         className="sidebar hidden w-[56px] items-center sm:static sm:flex"
       >
         <div className="flex w-full flex-col items-center gap-1 py-3">
-          <NofiraMark size={28} label={ENV.appName} title={ENV.appName} />
+          <CoveMark size={28} label={ENV.appName} title={ENV.appName} />
           <button
             type="button"
             onClick={onToggleCollapse}
@@ -218,7 +218,7 @@ export function Sidebar({
       >
         {/* Brand */}
         <div className="flex items-center gap-2.5 px-3 pb-3 pt-4">
-          <NofiraMark size={34} animated />
+          <CoveMark size={34} animated />
           <div className="min-w-0 flex-1">
             <p className="truncate text-[13px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
               {ENV.appName}

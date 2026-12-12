@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
-import NofiraMark from "@/components/NofiraMark";
+import CoveMark from "@/components/CoveMark";
 
 const DEPLOYMENT_NOTES = [
   {
@@ -69,7 +69,7 @@ function SystemDiagram() {
         viewBox="0 0 720 672"
         className="h-auto w-full min-w-[640px]"
       >
-        <title id="system-diagram-title">Nofira system design</title>
+        <title id="system-diagram-title">Cove system design</title>
         <desc id="system-diagram-desc">
           A browser reaches Cloudflare Tunnel, which forwards to Nginx on a single
           Docker host. Nginx serves the Next.js frontend and load-balances the
@@ -552,11 +552,11 @@ export default function TechnicalPage() {
           <Link
             href="/welcome"
             className="flex items-center gap-2.5"
-            aria-label="Nofira home"
+            aria-label="Cove home"
           >
-            <NofiraMark size={28} animated />
+            <CoveMark size={28} animated />
             <span className="text-[15px] font-semibold tracking-tight text-[var(--ink)]">
-              Nofira
+              Cove
             </span>
           </Link>
           <nav className="hidden items-center gap-7 text-[13px] font-medium text-[var(--ink-2)] md:flex">
@@ -595,7 +595,7 @@ export default function TechnicalPage() {
               How it is built
             </h1>
             <p className="mt-3 max-w-[34rem] text-[14px] leading-relaxed text-[var(--ink-2)]">
-              A quick look at the stack and architecture behind Nofira — a
+              A quick look at the stack and architecture behind Cove — a
               local-first, individual-mode task workspace.
             </p>
           </div>
@@ -689,7 +689,7 @@ export default function TechnicalPage() {
 
       <footer className="border-t border-[var(--hairline)] bg-[var(--window-bg)]">
         <div className="mx-auto flex max-w-[1120px] items-center justify-between px-5 py-6 text-[12px] text-[var(--ink-3)] sm:px-8">
-          <span>Nofira · A calmer place to keep what you have to do.</span>
+          <span>Cove · A calmer place to keep what you have to do.</span>
           <Link
             href="/welcome"
             className="transition-colors hover:text-[var(--ink)]"

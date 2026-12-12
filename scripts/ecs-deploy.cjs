@@ -3,9 +3,9 @@ const { ECSClient, RegisterTaskDefinitionCommand, RunTaskCommand, ListTasksComma
 
 const ENDPOINT = 'http://127.0.0.1:4566';
 const REGION = 'us-east-1';
-const IMAGE = '000000000000.dkr.ecr.us-east-1.localhost:4566/notion-todo/backend:latest';
-const CLUSTER = 'notion-todo';
-const FAMILY = 'notion-todo-backend';
+const IMAGE = '000000000000.dkr.ecr.us-east-1.localhost:4566/cove/backend:latest';
+const CLUSTER = 'cove';
+const FAMILY = 'cove-backend';
 
 const client = new ECSClient({
   region: REGION,
@@ -21,7 +21,7 @@ const env = [
   { name: 'POSTGRES_HOST', value: 'host.docker.internal' },
   { name: 'POSTGRES_PORT', value: '5432' },
   { name: 'REDIS_URL', value: 'redis://host.docker.internal:6379' },
-  { name: 'DB_SECRET_ARN', value: 'dev/notion-todo/backend-secrets' },
+  { name: 'DB_SECRET_ARN', value: 'dev/cove/backend-secrets' },
   { name: 'FLOCI_ENDPOINT', value: 'http://host.docker.internal:4566' },
   { name: 'AWS_ENDPOINT_URL', value: 'http://host.docker.internal:4566' },
   { name: 'AWS_ENDPOINT_URL_SECRETSMANAGER', value: 'http://host.docker.internal:4566' },
@@ -52,7 +52,7 @@ const env = [
           environment: env,
           logConfiguration: {
             logDriver: 'awslogs',
-            options: { 'awslogs-group': '/ecs/notion-todo', 'awslogs-region': REGION, 'awslogs-stream': 'backend' },
+            options: { 'awslogs-group': '/ecs/cove', 'awslogs-region': REGION, 'awslogs-stream': 'backend' },
           },
         },
       ],

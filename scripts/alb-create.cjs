@@ -18,7 +18,7 @@ const client = new ElasticLoadBalancingV2Client({
   try {
     tg = await client.send(
       new CreateTargetGroupCommand({
-        Name: 'notion-todo-backend-tg',
+        Name: 'cove-backend-tg',
         Protocol: 'HTTP',
         Port: 4000,
         VpcId: 'vpc-fb39587624bc3ffaa',
@@ -41,7 +41,7 @@ const client = new ElasticLoadBalancingV2Client({
   try {
     alb = await client.send(
       new CreateLoadBalancerCommand({
-        Name: 'notion-todo-alb',
+        Name: 'cove-alb',
         Subnets: ['subnet-247a7269ece63bb99', 'subnet-07638770525336acb'],
         Scheme: 'internet-facing',
         Type: 'application',

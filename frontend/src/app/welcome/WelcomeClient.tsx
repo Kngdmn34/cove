@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { readStorage } from "@/lib/storage";
 import {
   motion,
   useInView,
@@ -30,7 +31,7 @@ import {
   Timer,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import NofiraMark from "@/components/NofiraMark";
+import CoveMark from "@/components/CoveMark";
 
 /* ------------------------------------------------------------------ */
 /*  Motion                                                             */
@@ -149,7 +150,7 @@ function AppPreview() {
   return (
     <div
       role="img"
-      aria-label="Nofira app preview showing the Today view with tasks"
+      aria-label="Cove app preview showing the Today view with tasks"
       className="relative flex h-[420px] overflow-hidden rounded-[16px] border border-[var(--window-border)] shadow-[var(--window-shadow)]"
       style={{
         background: "var(--window-bg)",
@@ -159,9 +160,9 @@ function AppPreview() {
     >
       <aside className="sidebar hidden w-[168px] shrink-0 sm:flex">
         <div className="flex h-14 items-center gap-2 px-3">
-          <NofiraMark size={24} />
+          <CoveMark size={24} />
           <span className="text-[13px] font-semibold tracking-tight text-[var(--ink)]">
-            Nofira
+            Cove
           </span>
         </div>
         <nav className="flex-1 space-y-0.5 px-2 pt-1">
@@ -353,7 +354,7 @@ const DOCKER_STEPS = [
   {
     title: "Clone the project",
     command:
-      "git clone https://github.com/Kngdmn34/notion-todo-devops.git\ncd notion-todo-devops",
+      "git clone https://github.com/Kngdmn34/cove.git\ncd cove",
   },
   {
     title: "Start the full stack",
@@ -373,7 +374,7 @@ export default function WelcomeClient() {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("nofira_theme_mode");
+      const saved = readStorage("cove_theme_mode");
       if (saved === "system" || saved === "light" || saved === "dark") {
         setThemeMode(saved);
       }
@@ -388,8 +389,8 @@ export default function WelcomeClient() {
       const dark = themeMode === "dark" || (themeMode === "system" && media.matches);
       document.documentElement.dataset.theme = dark ? "dark" : "light";
       try {
-        localStorage.setItem("nofira_theme_mode", themeMode);
-        localStorage.setItem("nofira_theme", dark ? "dark" : "light");
+        localStorage.setItem("cove_theme_mode", themeMode);
+        localStorage.setItem("cove_theme", dark ? "dark" : "light");
       } catch {}
       setIsDark(dark);
     };
@@ -414,8 +415,8 @@ export default function WelcomeClient() {
       <header className="sticky top-0 z-40 border-b border-[var(--hairline)] bg-[var(--window-bg)] backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-4 px-5 sm:px-8">
           <Link href="/welcome" className="flex items-center gap-2.5">
-            <NofiraMark size={28} animated />
-            <span className="text-[15px] font-semibold tracking-tight text-[var(--ink)]">Nofira</span>
+            <CoveMark size={28} animated />
+            <span className="text-[15px] font-semibold tracking-tight text-[var(--ink)]">Cove</span>
           </Link>
 
           <nav className="hidden items-center gap-7 text-[13px] font-medium text-[var(--ink-2)] md:flex">
@@ -468,7 +469,7 @@ export default function WelcomeClient() {
                 variants={heroItem}
                 className="mt-5 max-w-[30rem] text-[16px] leading-7 text-[var(--ink-2)]"
               >
-                Nofira is a local-first task app. Capture in plain words, see what matters today, and focus on one thing at a time.
+                Cove is a local-first task app. Capture in plain words, see what matters today, and focus on one thing at a time.
               </motion.p>
 
               <motion.div variants={heroItem} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -571,7 +572,7 @@ export default function WelcomeClient() {
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <a
-                    href="/download/nofira-source.zip"
+                    href="/download/cove-source.zip"
                     download
                     className="inline-flex h-11 items-center justify-center gap-2 rounded-[10px] border border-[var(--hairline)] bg-[var(--card)] px-5 text-[14px] font-medium text-[var(--ink)] shadow-[var(--card-shadow)] transition-colors hover:bg-[var(--card-hover)]"
                   >
@@ -645,7 +646,7 @@ export default function WelcomeClient() {
                   <h3 className="text-[15px] font-semibold text-[var(--ink)]">Capture in plain words</h3>
                 </div>
                 <p className="mt-3 max-w-[36rem] text-[13px] leading-6 text-[var(--ink-3)]">
-                  Type one line. Nofira reads the date, priority, and tags as you go.
+                  Type one line. Cove reads the date, priority, and tags as you go.
                 </p>
                 <CaptureDemo />
               </motion.div>
@@ -690,12 +691,12 @@ export default function WelcomeClient() {
       <footer className="border-t border-[var(--hairline)] bg-[var(--window-bg)]">
         <div className="mx-auto flex max-w-[1120px] flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div className="flex items-center gap-2.5">
-            <NofiraMark size={24} />
-            <span className="text-[13px] text-[var(--ink-3)]">Nofira — a calm task workspace.</span>
+            <CoveMark size={24} />
+            <span className="text-[13px] text-[var(--ink-3)]">Cove — a calm task workspace.</span>
           </div>
           <div className="flex items-center gap-5 text-[13px] text-[var(--ink-2)]">
             <Link href="/" className="transition-colors hover:text-[var(--ink)]">Live preview</Link>
-            <a href="/download/nofira-source.zip" download className="transition-colors hover:text-[var(--ink)]">Download</a>
+            <a href="/download/cove-source.zip" download className="transition-colors hover:text-[var(--ink)]">Download</a>
             <Link href="/welcome/technical" className="transition-colors hover:text-[var(--ink)]">Technical</Link>
           </div>
         </div>

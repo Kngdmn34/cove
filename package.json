@@ -1,8 +1,8 @@
 {
-  "name": "notion-todo-devops",
+  "name": "cove",
   "version": "0.1.0",
   "private": true,
-  "description": "Notion-inspired collaborative To-Do application monorepo",
+  "description": "Cove task workspace monorepo",
   "scripts": {
     "dev:frontend": "npm --prefix frontend run dev",
     "dev:backend": "npm --prefix backend run dev",

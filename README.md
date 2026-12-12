@@ -1,15 +1,15 @@
-# Nofira
+# Cove
 
 A calm, local-first task workspace. Capture tasks in plain words, see what is
 due today, and focus on one thing at a time.
 
-Nofira is a portfolio project: a complete product (UI, API, database,
+Cove is a portfolio project: a complete product (UI, API, database,
 deployment) built to show full-stack and infrastructure work end to end. It is
 single-user by design — no teams, no enterprise tier.
 
 ## Try it
 
-**Live:** <https://nofira.vercel.app/welcome> — the real app in guest mode. No
+**Live:** <https://cove-workspace.vercel.app/welcome> — the real app in guest mode. No
 account or setup needed.
 
 ### Browser preview (fastest)

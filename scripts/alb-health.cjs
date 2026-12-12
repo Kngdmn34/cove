@@ -4,7 +4,7 @@ const {
   RegisterTargetsCommand,
 } = require(require('path').join(__dirname, '..', 'backend', 'node_modules', '@aws-sdk', 'client-elastic-load-balancing-v2'));
 
-const TG_ARN = 'arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/notion-todo-backend-tg/80c6e4a2021a47e6';
+const TG_ARN = 'arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/cove-backend-tg/80c6e4a2021a47e6';
 
 const client = new ElasticLoadBalancingV2Client({
   region: 'us-east-1',

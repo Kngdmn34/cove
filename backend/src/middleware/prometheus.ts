@@ -20,23 +20,23 @@ export function recordRequest(statusCode: number): void {
 
 metricsRouter.get('/', (_req, res) => {
   const lines: string[] = [];
-  lines.push('# HELP notion_todo_http_requests_total Total number of HTTP requests.');
-  lines.push('# TYPE notion_todo_http_requests_total counter');
-  lines.push(`notion_todo_http_requests_total ${httpRequestsTotal}`);
+  lines.push('# HELP cove_http_requests_total Total number of HTTP requests.');
+  lines.push('# TYPE cove_http_requests_total counter');
+  lines.push(`cove_http_requests_total ${httpRequestsTotal}`);
 
   for (const [status, count] of Object.entries(httpRequestsByStatus)) {
     lines.push(
-      `# HELP notion_todo_http_requests_by_status HTTP requests by status code.`,
+      `# HELP cove_http_requests_by_status HTTP requests by status code.`,
     );
-    lines.push('# TYPE notion_todo_http_requests_by_status counter');
+    lines.push('# TYPE cove_http_requests_by_status counter');
     lines.push(
-      `notion_todo_http_requests_by_status{status="${status}"} ${count}`,
+      `cove_http_requests_by_status{status="${status}"} ${count}`,
     );
   }
 
-  lines.push('# HELP notion_todo_build_info Build information.');
-  lines.push('# TYPE notion_todo_build_info gauge');
-  lines.push(`notion_todo_build_info{version="1.0.0"} 1`);
+  lines.push('# HELP cove_build_info Build information.');
+  lines.push('# TYPE cove_build_info gauge');
+  lines.push(`cove_build_info{version="1.0.0"} 1`);
 
   res.set('Content-Type', 'text/plain; version=0.0.4; charset=utf-8');
   res.status(200).send(lines.join('\n') + '\n');

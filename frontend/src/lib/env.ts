@@ -4,7 +4,7 @@ const rawApiUrl =
 const normalizedApiUrl = rawApiUrl.replace(/\/+$/, "");
 
 export const ENV = {
-  appName: process.env.NEXT_PUBLIC_APP_NAME?.trim() || "Nofira",
+  appName: process.env.NEXT_PUBLIC_APP_NAME?.trim() || "Cove",
   /** Same-origin API path. Next proxies it in dev; Nginx routes it in prod. */
   apiUrl: normalizedApiUrl,
   /** Same-origin status probe that never fails the browser request. */

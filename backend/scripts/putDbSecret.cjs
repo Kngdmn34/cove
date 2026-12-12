@@ -5,7 +5,7 @@ const {
 } = require('@aws-sdk/client-secrets-manager');
 
 const ENDPOINT = process.env.FLOCI_ENDPOINT || 'http://127.0.0.1:4566';
-const SECRET_ID = process.env.DB_SECRET_ARN || 'dev/notion-todo/backend-secrets';
+const SECRET_ID = process.env.DB_SECRET_ARN || 'dev/cove/backend-secrets';
 
 const values = {
   POSTGRES_USER: process.env.POSTGRES_USER || 'user',

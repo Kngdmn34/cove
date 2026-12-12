@@ -22,9 +22,9 @@ const opts = {
     console.log('ecr repos:', r.repositories?.map((x) => x.repositoryName).join(', ') || '(none)');
   } catch (e) { console.log('ecr ERR', e.message); }
   try {
-    const c = await new ECSClient(opts).send(new DescribeClustersCommand({ clusters: ['notion-todo'] }));
+    const c = await new ECSClient(opts).send(new DescribeClustersCommand({ clusters: ['cove'] }));
     console.log('ecs cluster:', c.clusters?.[0]?.clusterName ?? '(none)');
-    const sv = await new ECSClient(opts).send(new DescribeServicesCommand({ cluster: 'notion-todo', services: ['notion-todo-backend-svc'] }));
+    const sv = await new ECSClient(opts).send(new DescribeServicesCommand({ cluster: 'cove', services: ['cove-backend-svc'] }));
     console.log('ecs service:', sv.services?.[0]?.status ?? '(none)');
   } catch (e) { console.log('ecs ERR', e.name); }
   try {

@@ -1,4 +1,4 @@
-# Nofira — Frontend (Next.js)
+# Cove — Frontend (Next.js)
 
 Calm, collaborative task workspace built with Next.js App Router, TypeScript, and Tailwind CSS.
 
@@ -6,9 +6,8 @@ Calm, collaborative task workspace built with Next.js App Router, TypeScript, an
 
 Copy `.env.example` to `.env.local` (already pre-populated for local development):
 
-- `NEXT_PUBLIC_API_URL=http://127.0.0.1:4000/api/v1`
-- `NEXT_PUBLIC_FLOCI_UI_URL=http://127.0.0.1:4500`
-- `NEXT_PUBLIC_FLOCI_ENDPOINT=http://127.0.0.1:4566`
+- `NEXT_PUBLIC_API_URL=/api/v1`
+- `BACKEND_ORIGIN=http://127.0.0.1:4000`
 
 > **Note:** Always use `127.0.0.1` rather than `localhost` on this machine.
 

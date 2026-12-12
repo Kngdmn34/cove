@@ -11,10 +11,10 @@ const c = new ECRClient({
 (async () => {
   let uri;
   try {
-    const d = await c.send(new DescribeRepositoriesCommand({ repositoryNames: ['notion-todo/backend'] }));
+    const d = await c.send(new DescribeRepositoriesCommand({ repositoryNames: ['cove/backend'] }));
     uri = d.repositories?.[0]?.repositoryUri;
   } catch {
-    const r = await c.send(new CreateRepositoryCommand({ repositoryName: 'notion-todo/backend' }));
+    const r = await c.send(new CreateRepositoryCommand({ repositoryName: 'cove/backend' }));
     uri = r.repository?.repositoryUri;
   }
   console.log('repositoryUri:', uri);

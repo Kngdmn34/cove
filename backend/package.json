@@ -1,6 +1,7 @@
 {
-  "name": "backend",
+  "name": "cove-backend",
   "version": "1.0.0",
+  "description": "Cove API — Express, PostgreSQL, and Redis",
   "main": "src/index.ts",
   "scripts": {
     "dev": "tsx watch src/index.ts",

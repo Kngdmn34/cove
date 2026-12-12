@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Blue-green deploy helper for notion-todo-devops
+# Blue-green deploy helper for cove
 #
 # Usage:
 #   ./infra/scripts/bluegreen.sh status        # show current upstream weights

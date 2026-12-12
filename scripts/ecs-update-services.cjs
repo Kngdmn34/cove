@@ -8,10 +8,10 @@ const client = new ECSClient({
   requestHandler: { requestTimeout: 60000, throwOnRequestTimeout: true },
 });
 
-const CLUSTER = 'notion-todo';
+const CLUSTER = 'cove';
 const FAMILIES = [
-  { family: 'notion-todo-backend', service: 'notion-todo-backend-svc' },
-  { family: 'notion-todo-frontend', service: 'notion-todo-frontend-svc' },
+  { family: 'cove-backend', service: 'cove-backend-svc' },
+  { family: 'cove-frontend', service: 'cove-frontend-svc' },
 ];
 
 (async () => {

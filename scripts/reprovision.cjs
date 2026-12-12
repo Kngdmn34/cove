@@ -16,8 +16,8 @@ const opt = {
 };
 const VPC_ID = process.env.VPC_ID || 'vpc-fb39587624bc3ffaa';
 const SUBNETS = (process.env.SUBNETS || 'subnet-247a7269ece63bb99,subnet-07638770525336acb').split(',');
-const CLUSTER = 'notion-todo';
-const SECRET_ID = 'dev/notion-todo/backend-secrets';
+const CLUSTER = 'cove';
+const SECRET_ID = 'dev/cove/backend-secrets';
 
 const sm = new SecretsManagerClient(opt);
 const ecr = new ECRClient(opt);
@@ -105,7 +105,7 @@ async function ensureTaskDef(family, image, port) {
           essential: true,
           portMappings: [{ containerPort: port, hostPort: 0, protocol: 'tcp' }],
           environment: family.includes('backend') ? backendEnv : [{ name: 'NODE_ENV', value: 'production' }, { name: 'PORT', value: String(port) }],
-          logConfiguration: { logDriver: 'awslogs', options: { 'awslogs-group': `/ecs/notion-todo/${family}`, 'awslogs-region': REGION, 'awslogs-stream': family } },
+          logConfiguration: { logDriver: 'awslogs', options: { 'awslogs-group': `/ecs/cove/${family}`, 'awslogs-region': REGION, 'awslogs-stream': family } },
         },
       ],
     }),
@@ -169,7 +169,7 @@ async function ensureAlb() {
   try {
     const a = await elb.send(
       new CreateLoadBalancerCommand({
-        Name: 'notion-todo-alb',
+        Name: 'cove-alb',
         Subnets: SUBNETS,
         Scheme: 'internet-facing',
         Type: 'application',
@@ -179,7 +179,7 @@ async function ensureAlb() {
     return a.LoadBalancers[0].LoadBalancerArn;
   } catch (e) {
     if (/already exists/i.test(e.message)) {
-      const d = await elb.send(new DescribeLoadBalancersCommand({ LoadBalancerArns: [], Names: ['notion-todo-alb'] }).catch(() => null));
+      const d = await elb.send(new DescribeLoadBalancersCommand({ LoadBalancerArns: [], Names: ['cove-alb'] }).catch(() => null));
       if (d) return d.LoadBalancers[0].LoadBalancerArn;
     }
     throw e;
@@ -208,28 +208,28 @@ async function ensureListener(albArn, tgArn, port) {
 
   const registryHost = (await ecr.send(new GetAuthorizationTokenCommand({}))).authorizationData[0].proxyEndpoint;
   const reg = new URL(registryHost).host;
-  await ensureRepo('notion-todo/backend');
-  await ensureRepo('notion-todo/frontend');
-  await pushImage('notion-todo/backend', 'infra-backend-1:latest');
-  await pushImage('notion-todo/frontend', 'notion-todo/frontend:latest');
+  await ensureRepo('cove/backend');
+  await ensureRepo('cove/frontend');
+  await pushImage('cove/backend', 'infra-backend-1:latest');
+  await pushImage('cove/frontend', 'cove/frontend:latest');
 
   try { await ecs.send(new CreateClusterCommand({ clusterName: CLUSTER })); log('cluster created'); } catch (e) { if (/already exists/i.test(e.message)) log('cluster exists'); else throw e; }
 
-  const backendTg = await ensureTg('notion-todo-backend-tg', 4000);
-  const frontendTg = await ensureTg('notion-todo-frontend-tg', 3000);
+  const backendTg = await ensureTg('cove-backend-tg', 4000);
+  const frontendTg = await ensureTg('cove-frontend-tg', 3000);
   const albArn = await ensureAlb();
   await ensureListener(albArn, backendTg, 80);
   await ensureListener(albArn, frontendTg, 8080);
 
-  await ensureTaskDef('notion-todo-backend', `${reg}/notion-todo/backend:latest`, 4000);
-  await ensureTaskDef('notion-todo-frontend', `${reg}/notion-todo/frontend:latest`, 3000);
-  await ensureService('notion-todo-backend-svc', 'notion-todo-backend', backendTg);
+  await ensureTaskDef('cove-backend', `${reg}/cove/backend:latest`, 4000);
+  await ensureTaskDef('cove-frontend', `${reg}/cove/frontend:latest`, 3000);
+  await ensureService('cove-backend-svc', 'cove-backend', backendTg);
   try {
     await ecs.send(
       new CreateServiceCommand({
         cluster: CLUSTER,
-        serviceName: 'notion-todo-frontend-svc',
-        taskDefinition: 'notion-todo-frontend',
+        serviceName: 'cove-frontend-svc',
+        taskDefinition: 'cove-frontend',
         desiredCount: 1,
         launchType: 'EC2',
         loadBalancers: [{ targetGroupArn: frontendTg, containerName: 'app', containerPort: 3000 }],
@@ -238,15 +238,15 @@ async function ensureListener(albArn, tgArn, port) {
     log('frontend service created');
   } catch (e) {
     if (/already exists/i.test(e.message)) {
-      await ecs.send(new UpdateServiceCommand({ cluster: CLUSTER, service: 'notion-todo-frontend-svc', taskDefinition: 'notion-todo-frontend', desiredCount: 1, forceNewDeployment: true }));
+      await ecs.send(new UpdateServiceCommand({ cluster: CLUSTER, service: 'cove-frontend-svc', taskDefinition: 'cove-frontend', desiredCount: 1, forceNewDeployment: true }));
       log('frontend service updated');
     } else throw e;
   }
 
   for (let i = 0; i < 10; i++) {
     await new Promise((r) => setTimeout(r, 10000));
-    const d = await ecs.send(new DescribeServicesCommand({ cluster: CLUSTER, services: ['notion-todo-backend-svc', 'notion-todo-frontend-svc'] }));
-    const line = d.services.map((s) => `${s.serviceName.replace('notion-todo-', '')}=${s.runningCount}/${s.desiredCount}`).join(' ');
+    const d = await ecs.send(new DescribeServicesCommand({ cluster: CLUSTER, services: ['cove-backend-svc', 'cove-frontend-svc'] }));
+    const line = d.services.map((s) => `${s.serviceName.replace('cove-', '')}=${s.runningCount}/${s.desiredCount}`).join(' ');
     console.log(`t+${(i + 1) * 10}s ${line}`);
     if (d.services.every((s) => s.runningCount === s.desiredCount)) break;
   }

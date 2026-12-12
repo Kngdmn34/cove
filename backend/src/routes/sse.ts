@@ -16,7 +16,7 @@ import {
  * replicas share a single event bus.
  */
 
-const EVENT_CHANNEL = 'nofira:events';
+const EVENT_CHANNEL = 'cove:events';
 
 /** Identifies this process so it can ignore the echo of its own publish. */
 const INSTANCE_ID = `instance_${process.pid}_${Math.random().toString(36).slice(2, 8)}`;

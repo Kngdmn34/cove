@@ -1,12 +1,12 @@
-# Notion Todo Backend (Node.js + TypeScript + PostgreSQL)
+# Cove Backend (Node.js + TypeScript + PostgreSQL)
 
-Backend API service and PostgreSQL database schema templates for the Notion-inspired To-Do workspace.
+Backend API service and PostgreSQL database schema templates for the Cove task workspace.
 
 ## Local Configuration (Floci + PostgreSQL + Redis)
 
 Use `127.0.0.1` instead of `localhost` on this host:
 - **API Base:** `http://127.0.0.1:4000` (`/health`, `/api/v1/*`)
-- **PostgreSQL:** `postgresql://postgres:postgres@127.0.0.1:5432/notion_todo`
+- **PostgreSQL:** `postgresql://postgres:postgres@127.0.0.1:5432/cove`
 - **Redis:** `redis://127.0.0.1:6379`
 - **Floci (AWS Emulation):** `http://127.0.0.1:4566` (`AWS_REGION=us-east-1`, `S3_FORCE_PATH_STYLE=true`)
 - **Frontend CORS Origin:** `http://127.0.0.1:3000` (accepts `Authorization` and `X-Guest-Token`)

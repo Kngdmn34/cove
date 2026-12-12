@@ -134,7 +134,7 @@ export function KeyboardShortcuts({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleKeyDown]);
 
-  // The help sheet itself lives in NofiraWorkspace so both the "?" shortcut
+  // The help sheet itself lives in CoveWorkspace so both the "?" shortcut
   // and this button open the same UI.
   void session;
 

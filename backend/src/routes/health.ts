@@ -21,7 +21,7 @@ healthRouter.get('/', async (_req: Request, res: Response) => {
 
   res.status(200).json({
     status: 'ok',
-    service: 'notion-todo-backend',
+    service: 'cove-backend',
     environment: env.NODE_ENV,
     timestamp: new Date().toISOString(),
     endpoints: {

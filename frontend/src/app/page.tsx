@@ -1,5 +1,5 @@
-import { NofiraWorkspace } from "@/components/NofiraWorkspace";
+import { CoveWorkspace } from "@/components/CoveWorkspace";
 
 export default function AppPage() {
-  return <NofiraWorkspace />;
+  return <CoveWorkspace />;
 }

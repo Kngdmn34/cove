@@ -8,7 +8,7 @@ flowchart TB
     subgraph Edge ["Edge Layer"]
         direction TB
         Nginx[Nginx Reverse Proxy<br/>:80]
-        ALB[Floci ALB<br/>notion-todo-alb<br/>Port 80 -> :4000]
+        ALB[Floci ALB<br/>cove-alb<br/>Port 80 -> :4000]
     end
 
     %% Application Layer
@@ -29,7 +29,7 @@ flowchart TB
     subgraph Floci ["Floci AWS Emulator<br/>:4566<br/>floci-data volume"]
         direction TB
         SM[Secrets Manager<br/>DB credentials + JWT]
-        TG[Target Group<br/>notion-todo-backend-tg]
+        TG[Target Group<br/>cove-backend-tg]
         ECR[ECR Repositories<br/>backend / frontend images]
     end
 

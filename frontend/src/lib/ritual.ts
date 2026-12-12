@@ -1,6 +1,8 @@
 "use client";
 
-const STORAGE_KEY = "nofira_ritual_v1";
+import { readStorage } from "@/lib/storage";
+
+const STORAGE_KEY = "cove_ritual_v1";
 
 export interface RitualDay {
   date: string; // YYYY-MM-DD local date
@@ -20,7 +22,7 @@ export function todayKey(): string {
 export function loadRitual(): RitualDay {
   if (typeof window === "undefined") return emptyRitual(todayKey());
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = readStorage(STORAGE_KEY);
     if (!raw) return emptyRitual(todayKey());
     const all: Record<string, RitualDay> = JSON.parse(raw);
     const today = all[todayKey()];
@@ -44,7 +46,7 @@ function emptyRitual(date: string): RitualDay {
 export function saveRitual(day: RitualDay): void {
   if (typeof window === "undefined") return;
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = readStorage(STORAGE_KEY);
     const all: Record<string, RitualDay> = raw ? JSON.parse(raw) : {};
     all[day.date] = day;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
@@ -93,7 +95,7 @@ export function saveReflection(text: string): void {
 export function loadRecentRituals(): RitualDay[] {
   if (typeof window === "undefined") return [];
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = readStorage(STORAGE_KEY);
     if (!raw) return [];
     const all: Record<string, RitualDay> = JSON.parse(raw);
     return Object.values(all).sort((a, b) => b.date.localeCompare(a.date));

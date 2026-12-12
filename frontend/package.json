@@ -1,7 +1,8 @@
 {
-  "name": "frontend",
+  "name": "cove-frontend",
   "version": "0.1.0",
   "private": true,
+  "description": "Cove — a calm, local-first task workspace",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

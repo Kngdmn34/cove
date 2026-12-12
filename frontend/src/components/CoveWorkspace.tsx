@@ -30,6 +30,7 @@ import {
   syncTaskUpdate,
 } from "@/lib/api";
 import { syncEngine } from "@/lib/sync";
+import { readStorage } from "@/lib/storage";
 import { addDaysKey, parseQuickAdd, todayKey } from "@/lib/quickAdd";
 import { SMART_LISTS } from "@/lib/smartLists";
 import type {
@@ -43,7 +44,7 @@ import type {
   WorkspacePage,
 } from "@/types/todo";
 
-const STORAGE_KEY = "nofira_workspace_v1";
+const STORAGE_KEY = "cove_workspace_v1";
 
 const DEFAULT_WORKSPACES: WorkspacePage[] = [
   {
@@ -179,7 +180,7 @@ const listItemVariants = {
   },
 };
 
-export function NofiraWorkspace() {
+export function CoveWorkspace() {
   const [workspaces, setWorkspaces] =
     useState<WorkspacePage[]>(DEFAULT_WORKSPACES);
   const [activeWorkspaceId, setActiveWorkspaceId] = useState<string>(
@@ -272,7 +273,7 @@ export function NofiraWorkspace() {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved = readStorage(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved) as {
           tasks?: TaskItem[];
@@ -286,7 +287,7 @@ export function NofiraWorkspace() {
     } catch {
     }
     try {
-      const savedMode = localStorage.getItem("nofira_theme_mode");
+      const savedMode = readStorage("cove_theme_mode");
       if (
         savedMode === "light" ||
         savedMode === "dark" ||
@@ -302,8 +303,8 @@ export function NofiraWorkspace() {
     const actualDark =
       themeMode === "dark" || (themeMode === "system" && systemPrefersDark);
     try {
-      localStorage.setItem("nofira_theme_mode", themeMode);
-      localStorage.setItem("nofira_theme", actualDark ? "dark" : "light");
+      localStorage.setItem("cove_theme_mode", themeMode);
+      localStorage.setItem("cove_theme", actualDark ? "dark" : "light");
       document.documentElement.dataset.theme = actualDark ? "dark" : "light";
     } catch {}
 
@@ -1207,7 +1208,7 @@ export function NofiraWorkspace() {
                 <div>
                   <h2 className="sheet-title">Keyboard shortcuts</h2>
                   <p className="sheet-subtitle">
-                    Move around Nofira without reaching for the mouse.
+                    Move around Cove without reaching for the mouse.
                   </p>
                 </div>
                 <button

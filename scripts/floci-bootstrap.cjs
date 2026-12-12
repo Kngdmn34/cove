@@ -18,9 +18,9 @@ const { EC2Client, DescribeVpcsCommand, DescribeSubnetsCommand } = require(path.
 
 const ENDPOINT = process.env.FLOCI_ENDPOINT || 'http://127.0.0.1:4566';
 const REGION = process.env.AWS_REGION || 'us-east-1';
-const SECRET_ID = process.env.DB_SECRET_ARN || 'dev/notion-todo/backend-secrets';
-const TG_NAME = 'notion-todo-backend-tg';
-const ALB_NAME = 'notion-todo-alb';
+const SECRET_ID = process.env.DB_SECRET_ARN || 'dev/cove/backend-secrets';
+const TG_NAME = 'cove-backend-tg';
+const ALB_NAME = 'cove-alb';
 const BACKEND_PORT = 4000;
 
 const creds = { accessKeyId: 'test', secretAccessKey: 'test' };

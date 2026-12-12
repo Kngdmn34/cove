@@ -2,7 +2,7 @@ const { execSync } = require('child_process');
 const { ECRClient, CreateRepositoryCommand, GetAuthorizationTokenCommand, DescribeRepositoriesCommand } =
   require(require('path').join(__dirname, '..', 'backend', 'node_modules', '@aws-sdk', 'client-ecr'));
 
-const REPO = 'notion-todo/frontend';
+const REPO = 'cove/frontend';
 const client = new ECRClient({
   region: 'us-east-1',
   endpoint: 'http://127.0.0.1:4566',
@@ -26,7 +26,7 @@ const client = new ECRClient({
     input: pass, stdio: ['pipe', 'inherit', 'inherit'],
   });
   const target = `${registry}/${REPO}:latest`;
-  execSync(`docker tag notion-todo/frontend:latest ${target}`, { stdio: 'inherit' });
+  execSync(`docker tag cove/frontend:latest ${target}`, { stdio: 'inherit' });
   execSync(`docker push ${target}`, { stdio: 'inherit', timeout: 900000 });
   console.log('PUSH_OK', target);
 })().catch((e) => { console.error('ERR', e.message); process.exit(1); });

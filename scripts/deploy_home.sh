@@ -4,7 +4,7 @@
 
 set -e
 
-echo "=== Home Server Deploy: Notion Todo ==="
+echo "=== Home Server Deploy: Cove ==="
 
 # 1. Install Docker if not present
 if ! command -v docker &> /dev/null; then
@@ -16,10 +16,10 @@ if ! command -v docker &> /dev/null; then
 fi
 
 # 2. Clone repo (if not already present)
-REPO_DIR="$HOME/notion-todo-devops"
+REPO_DIR="$HOME/cove"
 if [ ! -d "$REPO_DIR" ]; then
   echo "Cloning repository..."
-  git clone https://github.com/Kngdmn34/notion-todo-devops.git "$REPO_DIR"
+  git clone https://github.com/Kngdmn34/cove.git "$REPO_DIR"
 fi
 cd "$REPO_DIR/infra"
 

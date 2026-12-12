@@ -135,7 +135,7 @@ export function TopBar({
             {workspace.name}
           </p>
           <p className="truncate text-[10.5px] leading-tight text-[var(--ink-3)]">
-            Nofira
+            Cove
             {workspace.accessRole === "guest"
               ? " · Guest access"
               : ACCESS_LABEL[workspace.accessRole]

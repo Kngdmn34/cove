@@ -1,6 +1,6 @@
 -- =============================================================================
--- Notion-Inspired To-Do Application — PostgreSQL Schema Template
--- Target Database: notion_todo (PostgreSQL 15+)
+-- Cove task workspace — PostgreSQL Schema Template
+-- Target Database: cove (PostgreSQL 15+)
 -- Core Tables: users, workspaces, guest_sessions, tasks, task_access_control
 -- =============================================================================
 

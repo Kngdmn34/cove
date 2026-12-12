@@ -1,12 +1,12 @@
 -- =============================================================================
--- Notion-Inspired To-Do Application — Local Development Seed Template
--- Idempotent seed script for local PostgreSQL (notion_todo)
+-- Cove task workspace — Local Development Seed Template
+-- Idempotent seed script for local PostgreSQL (cove)
 -- =============================================================================
 
 INSERT INTO users (id, email, password_hash, display_name)
 VALUES (
   '11111111-1111-4111-8111-111111111111',
-  'demo@notiontodo.local',
+  'demo@cove.local',
   '$2b$10$placeholder.dev.only.password.hash.change.me',
   'Demo Builder'
 )

@@ -1,5 +1,5 @@
 #!/bin/bash
-echo "--- Nofira Project Verification ---"
+echo "--- Cove Project Verification ---"
 
 echo "[1/4] Checking Infrastructure Ports..."
 if nc -z 127.0.0.1 5432; then echo "  [OK] Postgres is running"; else echo "  [FAIL] Postgres NOT detected"; fi

@@ -13,18 +13,18 @@ const client = new ECSClient({
   if (force) {
     await client.send(
       new UpdateServiceCommand({
-        cluster: 'notion-todo',
-        service: 'notion-todo-backend-svc',
+        cluster: 'cove',
+        service: 'cove-backend-svc',
         forceNewDeployment: true,
         desiredCount: 2,
       }),
     );
     console.log('forced new deployment');
   }
-  const d = await client.send(new DescribeServicesCommand({ cluster: 'notion-todo', services: ['notion-todo-backend-svc'] }));
+  const d = await client.send(new DescribeServicesCommand({ cluster: 'cove', services: ['cove-backend-svc'] }));
   const svc = d.services?.[0];
   console.log('service:', svc?.status, `running=${svc?.runningCount}/${svc?.desiredCount}`);
-  const list = await client.send(new ListTasksCommand({ cluster: 'notion-todo' }));
+  const list = await client.send(new ListTasksCommand({ cluster: 'cove' }));
   console.log('tasks listed:', list.taskArns?.length ?? 0);
   process.exit(0);
 })().catch((e) => { console.error('ERR', e.name, e.message); process.exit(1); });

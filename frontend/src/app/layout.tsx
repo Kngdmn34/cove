@@ -15,7 +15,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nofira — Minimal Task Workspace",
+  title: "Cove — Minimal Task Workspace",
   description:
     "A calm, local-first task workspace for individuals — capture in plain words, see what is due today, and focus on one thing at a time.",
 };

@@ -9,9 +9,9 @@ const c = new ECRClient({
 });
 
 (async () => {
-  const l = await c.send(new ListImagesCommand({ repositoryName: 'notion-todo/backend' }));
+  const l = await c.send(new ListImagesCommand({ repositoryName: 'cove/backend' }));
   console.log('imageIds:', JSON.stringify(l.imageIds));
-  const d = await c.send(new DescribeImagesCommand({ repositoryName: 'notion-todo/backend', imageIds: l.imageIds }));
+  const d = await c.send(new DescribeImagesCommand({ repositoryName: 'cove/backend', imageIds: l.imageIds }));
   for (const img of d.imageDetails ?? []) {
     console.log('tags:', img.imageTags?.join(','), 'size:', img.imageSizeInBytes, 'pushed:', img.imagePushedAt?.toISOString());
   }

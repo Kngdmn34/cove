@@ -40,7 +40,7 @@ const envSchema = z.object({
 
   POSTGRES_HOST: z.string().default('127.0.0.1'),
   POSTGRES_PORT: z.coerce.number().int().positive().default(5432),
-  POSTGRES_DB: z.string().default('notion_todo'),
+  POSTGRES_DB: z.string().default('cove'),
   POSTGRES_USER: z.string().default('postgres'),
   POSTGRES_PASSWORD: z.string().default('postgres'),
   DATABASE_URL: z.string().optional(),
@@ -59,7 +59,7 @@ const envSchema = z.object({
   AWS_ACCESS_KEY_ID: z.string().default('test'),
   AWS_SECRET_ACCESS_KEY: z.string().default('test'),
   S3_FORCE_PATH_STYLE: booleanString,
-  S3_BUCKET_ATTACHMENTS: z.string().default('notion-todo-attachments'),
+  S3_BUCKET_ATTACHMENTS: z.string().default('cove-attachments'),
 });
 
 const parsed = envSchema.safeParse(process.env);

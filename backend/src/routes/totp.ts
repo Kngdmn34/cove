@@ -96,7 +96,7 @@ totpRouter.post(
       res.status(200).json({
         secret,
         backupCodes,
-        otpauthUrl: `otpauth://totp/NotionTodo:${encodeURIComponent(userId)}?secret=${secret}&issuer=NotionTodo`,
+        otpauthUrl: `otpauth://totp/Cove:${encodeURIComponent(userId)}?secret=${secret}&issuer=Cove`,
       });
     } catch (err) {
       next(err);

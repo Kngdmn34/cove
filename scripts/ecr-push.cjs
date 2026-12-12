@@ -4,7 +4,7 @@ const { ECRClient, CreateRepositoryCommand, GetAuthorizationTokenCommand, Descri
 
 const ENDPOINT = 'http://127.0.0.1:4566';
 const REGION = 'us-east-1';
-const REPO = 'notion-todo/backend';
+const REPO = 'cove/backend';
 
 const client = new ECRClient({
   region: REGION,

@@ -1,7 +1,7 @@
 const { ECSClient, CreateServiceCommand, DescribeServicesCommand, ListTasksCommand, DescribeTasksCommand } =
   require(require('path').join(__dirname, '..', 'backend', 'node_modules', '@aws-sdk', 'client-ecs'));
 
-const TG_ARN = 'arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/notion-todo-backend-tg/80c6e4a2021a47e6';
+const TG_ARN = 'arn:aws:elasticloadbalancing:us-east-1:000000000000:targetgroup/cove-backend-tg/80c6e4a2021a47e6';
 
 const client = new ECSClient({
   region: 'us-east-1',
@@ -14,9 +14,9 @@ const client = new ECSClient({
   try {
     const s = await client.send(
       new CreateServiceCommand({
-        cluster: 'notion-todo',
-        serviceName: 'notion-todo-backend-svc',
-        taskDefinition: 'notion-todo-backend:1',
+        cluster: 'cove',
+        serviceName: 'cove-backend-svc',
+        taskDefinition: 'cove-backend:1',
         desiredCount: 2,
         launchType: 'EC2',
         loadBalancers: [
@@ -31,12 +31,12 @@ const client = new ECSClient({
 
   for (let i = 0; i < 8; i++) {
     await new Promise((r) => setTimeout(r, 10000));
-    const d = await client.send(new DescribeServicesCommand({ cluster: 'notion-todo', services: ['notion-todo-backend-svc'] }));
+    const d = await client.send(new DescribeServicesCommand({ cluster: 'cove', services: ['cove-backend-svc'] }));
     const svc = d.services?.[0];
     console.log(`t+${(i + 1) * 10}s: status=${svc?.status} running=${svc?.runningCount}/${svc?.desiredCount} pending=${svc?.pendingCount} events=${svc?.events?.[0]?.message?.slice(0, 90)}`);
     if (svc?.runningCount === 2) break;
   }
-  const list = await client.send(new ListTasksCommand({ cluster: 'notion-todo', serviceName: 'notion-todo-backend-svc' }));
+  const list = await client.send(new ListTasksCommand({ cluster: 'cove', serviceName: 'cove-backend-svc' }));
   console.log('tasks:', list.taskArns?.length);
   process.exit(0);
 })().catch((e) => { console.error('ERR', e.name, e.message); process.exit(1); });
